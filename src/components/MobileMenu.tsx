@@ -80,23 +80,25 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <button
               type="button"
               onClick={onClose}
-              className="p-3 rounded-full border border-white/20 hover:border-white hover:bg-white/10 transition-colors text-[#F8F5EE]"
+              className="p-3 rounded-full border border-white/20 hover:border-white hover:bg-white/10 transition-transform duration-500 ease-[var(--ease-spring)] hover:rotate-90 text-[#F8F5EE]"
               aria-label="Close Navigation"
             >
               <X className="w-6 h-6" />
             </button>
           </div>
 
-          {/* Navigation Links */}
+          {/* Navigation Links with Pacôme-style Spring Slide */}
           <nav className="my-auto py-8 flex flex-col gap-3 sm:gap-4">
             {NAV_ITEMS.map((item, i) => (
               <motion.div key={item.label} custom={i} variants={itemVariants}>
                 <a
                   href={item.href}
                   onClick={onClose}
-                  className="group flex items-baseline justify-between border-b border-white/5 pb-3 hover:border-[var(--accent)] transition-colors"
+                  className="group flex items-baseline justify-between border-b border-white/5 pb-3 hover:border-[var(--accent)] transition-all duration-400 ease-[var(--ease-spring)] hover:pl-3"
                 >
-                  <div className="flex items-baseline gap-4 sm:gap-6">
+                  <div className="flex items-baseline gap-3 sm:gap-6">
+                    {/* Pacôme spring dot indicator */}
+                    <span className="w-2 h-2 rounded-full bg-[var(--accent-light)] opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100 transition-all duration-400 ease-[var(--ease-spring)] self-center" />
                     <span className="font-mono text-xs text-[var(--accent-light)] opacity-60 group-hover:opacity-100 transition-opacity">
                       {item.number}
                     </span>
@@ -104,7 +106,7 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       {item.label}
                     </span>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all text-[var(--accent-light)]" />
+                  <ArrowUpRight className="w-5 h-5 opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-400 ease-[var(--ease-spring)] text-[var(--accent-light)]" />
                 </a>
               </motion.div>
             ))}

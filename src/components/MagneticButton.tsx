@@ -44,7 +44,7 @@ export default function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{ x: position.x, y: position.y }}
-      transition={{ type: 'spring', stiffness: 200, damping: 15, mass: 0.2 }}
+      transition={{ type: 'spring', stiffness: 350, damping: 20, mass: 0.25 }}
       className={`inline-block ${className}`}
     >
       {children}

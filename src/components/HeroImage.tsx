@@ -130,23 +130,42 @@ export default function HeroImage() {
           </div>
         </motion.div>
 
-        {/* Floating Circular Monogram Badge — Bottom Right */}
+        {/* Floating Circular Monogram Badge with Orbital Rotating Marquee — Bottom Right */}
         <motion.div
           animate={{
-            rotate: isHovered ? 12 : 0,
+            rotate: isHovered ? 8 : 0,
             scale: isHovered ? 1.08 : 1,
           }}
-          transition={{ duration: 0.5 }}
+          transition={{ type: 'spring', stiffness: 350, damping: 20 }}
           style={{ transform: 'translateZ(60px)' }}
-          className="absolute -bottom-4 -right-3 sm:-bottom-6 sm:-right-6 z-20 w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#121110] border-2 border-[#F8F5EE] shadow-2xl p-2 sm:p-2.5 flex items-center justify-center"
+          className="absolute -bottom-5 -right-4 sm:-bottom-8 sm:-right-8 z-20 w-22 h-22 sm:w-28 sm:h-28 flex items-center justify-center group/badge cursor-pointer"
         >
-          <Image
-            src="/images/logo-mark-white.png"
-            alt="YAALA Seal"
-            width={40}
-            height={40}
-            className="w-8 h-8 sm:w-10 sm:h-10 object-contain"
-          />
+          {/* Orbital Rotating Circular Text Ring */}
+          <div className="absolute inset-0 w-full h-full animate-orbital-spin pointer-events-none flex items-center justify-center">
+            <svg viewBox="0 0 100 100" className="w-full h-full overflow-visible">
+              <path
+                id="heroSealCirclePath"
+                d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"
+                fill="none"
+              />
+              <text className="font-mono text-[9px] uppercase tracking-[0.24em] fill-[#121110] font-bold">
+                <textPath href="#heroSealCirclePath" startOffset="0%">
+                  ★ YAALA ★ DESIGN &amp; CODE ★ 2026 ★
+                </textPath>
+              </text>
+            </svg>
+          </div>
+
+          {/* Center Seal Core */}
+          <div className="relative w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#121110] border-2 border-[#F8F5EE] shadow-2xl p-2 sm:p-2.5 flex items-center justify-center transition-transform duration-500 ease-[var(--ease-spring)] group-hover/badge:scale-105">
+            <Image
+              src="/images/logo-mark-white.png"
+              alt="YAALA Seal"
+              width={40}
+              height={40}
+              className="w-7 h-7 sm:w-9 sm:h-9 object-contain"
+            />
+          </div>
         </motion.div>
       </motion.div>
 

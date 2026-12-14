@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import TextReveal from './TextReveal';
 import MagneticButton from './MagneticButton';
+import RollingText from './RollingText';
 import { SOCIAL_LINKS } from '@/data/projects';
 import { Mail, ArrowUpRight } from 'lucide-react';
 import { LinkedInIcon, GitHubIcon } from './Icons';
@@ -49,7 +50,7 @@ export default function ContactSection() {
           Have an idea, product, or digital experience that needs to be designed or built? Let’s create something extraordinary.
         </motion.p>
 
-        {/* CTAs: Email, LinkedIn, GitHub */}
+        {/* CTAs: Email, LinkedIn, GitHub with RollingText */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -59,28 +60,28 @@ export default function ContactSection() {
         >
           {/* Primary Email CTA */}
           <MagneticButton href={SOCIAL_LINKS.email} strength={0.35}>
-            <div className="group inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#F8F5EE] text-[#121110] hover:bg-[var(--accent-light)] transition-all duration-300 font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-2xl">
+            <div className="group inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#F8F5EE] text-[#121110] hover:bg-[var(--accent-light)] transition-all duration-300 font-mono text-xs sm:text-sm uppercase tracking-wider font-bold shadow-2xl overflow-hidden">
               <Mail className="w-4 h-4 text-[#121110]" />
-              <span>EMAIL ME</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <RollingText text="EMAIL ME" triggerOnParentGroup={true} stagger={true} />
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1 group-hover:-translate-y-1" />
             </div>
           </MagneticButton>
 
           {/* LinkedIn CTA */}
           <MagneticButton href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer" strength={0.35}>
-            <div className="group inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/5 hover:bg-white/15 text-white border border-white/20 transition-all duration-300 font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold">
+            <div className="group inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/5 hover:bg-white/15 text-white border border-white/20 transition-all duration-300 font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold overflow-hidden">
               <LinkedInIcon className="w-4 h-4 text-[#5DA3E8]" />
-              <span>LINKEDIN</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <RollingText text="LINKEDIN" triggerOnParentGroup={true} stagger={true} />
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1 group-hover:-translate-y-1" />
             </div>
           </MagneticButton>
 
           {/* GitHub CTA */}
           <MagneticButton href={SOCIAL_LINKS.github} target="_blank" rel="noreferrer" strength={0.35}>
-            <div className="group inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/5 hover:bg-white/15 text-white border border-white/20 transition-all duration-300 font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold">
+            <div className="group inline-flex items-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/5 hover:bg-white/15 text-white border border-white/20 transition-all duration-300 font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold overflow-hidden">
               <GitHubIcon className="w-4 h-4" />
-              <span>GITHUB</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <RollingText text="GITHUB" triggerOnParentGroup={true} stagger={true} />
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1 group-hover:-translate-y-1" />
             </div>
           </MagneticButton>
         </motion.div>

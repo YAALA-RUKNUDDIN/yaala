@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import HeroImage from './HeroImage';
 import MagneticButton from './MagneticButton';
 import TextReveal from './TextReveal';
+import RollingText from './RollingText';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { SOCIAL_LINKS } from '@/data/projects';
 
@@ -66,22 +67,22 @@ export default function Hero() {
               className="flex flex-wrap items-center gap-3 sm:gap-5"
             >
               <MagneticButton href="#work">
-                <div className="inline-flex items-center gap-2.5 sm:gap-3 px-5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#121110] text-[#F8F5EE] hover:bg-[#8F724E] transition-all duration-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider font-semibold shadow-lg">
-                  <span>EXPLORE WORK</span>
-                  <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
+                <div className="group relative inline-flex items-center gap-2.5 sm:gap-3 px-5 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#121110] text-[#F8F5EE] hover:bg-[#8F724E] transition-all duration-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider font-semibold shadow-lg overflow-hidden">
+                  <RollingText text="EXPLORE WORK" triggerOnParentGroup={true} stagger={true} />
+                  <ArrowDown className="w-3.5 h-3.5 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-y-1" />
                 </div>
               </MagneticButton>
 
               <MagneticButton href="#experience">
-                <div className="inline-flex items-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-full border border-black/20 bg-transparent text-[#121110] hover:bg-black/5 transition-all duration-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider font-semibold">
-                  <span>Q-GRAPHY EXP</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <div className="group relative inline-flex items-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-full border border-black/20 bg-transparent text-[#121110] hover:bg-black/5 transition-all duration-300 font-mono text-[11px] sm:text-xs uppercase tracking-wider font-semibold overflow-hidden">
+                  <RollingText text="Q-GRAPHY EXP" triggerOnParentGroup={true} stagger={true} />
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </div>
               </MagneticButton>
 
               <MagneticButton href={SOCIAL_LINKS.email}>
-                <div className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-3 sm:py-3.5 rounded-full text-[#87827B] hover:text-[#121110] font-mono text-[11px] sm:text-xs uppercase tracking-wider font-medium transition-colors">
-                  <span>GET IN TOUCH →</span>
+                <div className="group relative inline-flex items-center gap-1.5 px-3 sm:px-4 py-3 sm:py-3.5 rounded-full text-[#87827B] hover:text-[#121110] font-mono text-[11px] sm:text-xs uppercase tracking-wider font-medium transition-colors overflow-hidden">
+                  <RollingText text="GET IN TOUCH →" triggerOnParentGroup={true} stagger={false} />
                 </div>
               </MagneticButton>
             </motion.div>
