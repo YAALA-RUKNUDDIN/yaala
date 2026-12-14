@@ -46,7 +46,7 @@ export default function QgraphyExperience() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 relative z-10">
         <SectionHeading
-          number="04"
+          number="05"
           category="PROFESSIONAL EXPERIENCE"
           title="Q-GRAPHY"
           subtitle="Real-world internship experience spanning design systems, frontend code, and generative AI production."

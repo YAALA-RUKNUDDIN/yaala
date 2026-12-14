@@ -20,7 +20,7 @@ export default function Capabilities() {
     <section id="capabilities" className="py-20 sm:py-24 md:py-36 bg-[#F8F5EE] border-b border-black/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-12">
         <SectionHeading
-          number="07"
+          number="08"
           category="CORE COMPETENCIES"
           title="WHAT I CAN DO"
           subtitle="A multidisciplinary toolset spanning aesthetic design systems, modern frontend engineering, and structured AI orchestration."

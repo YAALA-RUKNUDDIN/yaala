@@ -14,7 +14,7 @@ export default function AISection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 md:px-12 relative z-10">
         <SectionHeading
-          number="05"
+          number="06"
           category="AI CREATIVE & PROMPT ENGINEERING"
           title="EXPANDING CREATIVITY"
           theme="dark"

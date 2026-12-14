@@ -10,11 +10,11 @@ import MagneticButton from './MagneticButton';
 
 export default function AboutSection() {
   return (
-    <section className="py-24 md:py-36 bg-[#F8F5EE] border-b border-black/10 relative overflow-hidden">
+    <section id="about" className="py-24 md:py-36 bg-[#F8F5EE] border-b border-black/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
         <SectionHeading
-          number="08"
-          category="BACKGROUND & FOCUS"
+          number="01"
+          category="INTRODUCTION & BACKGROUND"
           title="ABOUT YAALA"
           theme="light"
         />

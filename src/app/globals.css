@@ -1,53 +1,60 @@
 @import "tailwindcss";
 
-:root {
-  --bg: #06080b;
-  --dot: #121418;
-  --surface: #0d1015;
-  --pill-bg: #121418;
-  --pill-bg-hover: #1a1d22;
-  --text-strong: #e8ebef;
-  --text: #c3c9d1;
-  --text-muted: #8c95a1;
-  --signature: #3b4048;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+@layer base {
+  :root {
+    --bg-primary: #F8F5EE;
+    --bg-card: #EFEAE0;
+    --bg-dark: #121110;
+    --bg-darker: #0A0908;
+    --bg-dark-card: #1A1816;
+    
+    --text-primary: #121110;
+    --text-secondary: #57534E;
+    --text-muted: #87827B;
+    --text-light: #F8F5EE;
+    --text-light-muted: #A8A29E;
+
+    --accent: #C4A47C;
+    --accent-light: #DFC7A7;
+    --accent-dark: #8F724E;
+    
+    --border-light: rgba(18, 17, 16, 0.12);
+    --border-light-strong: rgba(18, 17, 16, 0.25);
+    --border-dark: rgba(248, 245, 238, 0.14);
+    --border-dark-strong: rgba(248, 245, 238, 0.28);
+    
+    --font-display: var(--font-syne, 'Syne', sans-serif);
+    --font-sans: var(--font-inter, 'Inter', sans-serif);
+    --font-mono: var(--font-jetbrains, 'JetBrains Mono', monospace);
+    --font-serif: var(--font-instrument, 'Instrument Serif', Georgia, serif);
+  }
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--bg);
-  color: var(--text);
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
   font-family: var(--font-sans);
-  letter-spacing: -0.006em;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Signature obsidian dot-grid surface */
-.pond-dot-grid {
-  background-color: var(--bg);
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 16px 16px;
+body {
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
 }
 
-/* Subtle analog film grain */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.075;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Custom Selection */
+::selection {
+  background-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+/* Editorial Typography Helpers */
+.font-display {
+  font-family: var(--font-display);
 }
 
 .font-sans {
@@ -58,158 +65,98 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Tactile inline hardware keycap pill (bio highlights) */
-.tactile-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  height: 31px;
-  padding: 0 9px;
-  margin: 0 2px;
-  border-radius: 8px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 55%, rgba(0, 0, 0, 0.14) 100%),
-    var(--pill-bg);
-  color: var(--text-strong);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.11),
-    0 0 0 1px rgba(255, 255, 255, 0.09),
-    0 4px 12px rgba(0, 0, 0, 0.42);
-  font-weight: 500;
-  font-size: 0.92em;
-  line-height: 1;
-  vertical-align: -1px;
-  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+.font-serif {
+  font-family: var(--font-serif);
 }
 
-.tactile-pill:hover {
-  background-color: var(--pill-bg-hover);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 6px 16px rgba(0, 0, 0, 0.55);
-  transform: translateY(-1px);
+/* Fluid display text */
+.text-display-giant {
+  font-size: clamp(3.5rem, 11vw, 11.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
 }
 
-/* Top-left metallic brushed contact capsule */
-.contact-shell {
-  position: relative;
-  border-radius: 18px;
-  padding: 1.5px;
-  background: conic-gradient(
-    from 140deg at 50% 50%,
-    #3c4046 0deg,
-    #8c929b 50deg,
-    #e9edf2 92deg,
-    #a5acb5 128deg,
-    #35393f 185deg,
-    #5f646c 240deg,
-    #dce0e6 290deg,
-    #7f8690 328deg,
-    #3c4046 360deg
-  );
-  box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.65),
-    0 2px 8px rgba(0, 0, 0, 0.45);
+.text-display-large {
+  font-size: clamp(2.5rem, 7.5vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
 }
 
-.contact-inner {
-  border-radius: 16.5px;
-  background: linear-gradient(180deg, #25272c 0%, #17181c 54%, #101114 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+.text-display-medium {
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
 }
 
-/* Bottom skeuomorphic scrub slider */
-.slider-well {
-  position: relative;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #0b0d10 0%, #15181d 100%);
-  box-shadow:
-    inset 0 3px 10px rgba(0, 0, 0, 0.85),
-    inset 0 1px 2px rgba(0, 0, 0, 0.9),
-    0 1px 0 rgba(255, 255, 255, 0.08),
-    0 12px 32px rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.065);
+/* Subtle Film Grain Noise */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-.slider-groove {
-  background: linear-gradient(180deg, #040507 0%, #0d1014 100%);
-  box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.95),
-    0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.slider-cap {
-  background: radial-gradient(
-    circle at 36% 28%,
-    #585c63 0%,
-    #3a3e44 26%,
-    #25282d 58%,
-    #16191d 84%,
-    #101215 100%
-  );
-  box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.28),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.72),
-    0 6px 16px rgba(0, 0, 0, 0.78),
-    0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-/* Animated SVG handwriting signature */
-@keyframes draw-signature {
-  from {
-    stroke-dashoffset: 1100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.signature-stroke {
-  stroke-dasharray: 1100;
-  stroke-dashoffset: 1100;
-  animation: draw-signature 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-}
-
-/* Case study editorial markdown heading prefix */
-.pv-heading::before {
-  content: "## ";
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-  opacity: 0.45;
-  font-weight: 400;
-}
-
-/* Highlighter accent inside case-study quote */
-.pv-highlight {
-  color: var(--text-strong);
-  background: linear-gradient(transparent 62%, rgba(255, 255, 255, 0.13) 62% 92%, transparent 92%);
-}
-
-/* Custom sleek dark scrollbar for modals */
-.dark-scroll::-webkit-scrollbar {
+/* Custom Scrollbar */
+::-webkit-scrollbar {
   width: 6px;
-  height: 6px;
 }
 
-.dark-scroll::-webkit-scrollbar-track {
-  background: transparent;
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
 }
 
-.dark-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
+::-webkit-scrollbar-thumb {
+  background: rgba(18, 17, 16, 0.25);
+  border-radius: 3px;
 }
 
-.dark-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.32);
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-primary);
 }
 
+/* Infinite Marquee Animations */
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 32s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
+
+/* Stagger animation utilities */
 @media (prefers-reduced-motion: reduce) {
-  .signature-stroke {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
   * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+    transform: none !important;
   }
 }

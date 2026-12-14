@@ -19,7 +19,7 @@ export default function ProcessSection() {
     <section id="process" className="py-24 md:py-36 bg-[#F8F5EE] border-b border-black/10 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
         <SectionHeading
-          number="06"
+          number="07"
           category="METHODOLOGY & EXECUTION"
           title="THE WAY I WORK"
           subtitle="A structured, six-stage approach to deconstructing challenges, designing with clarity, and building with rigor."
