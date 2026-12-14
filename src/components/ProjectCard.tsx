@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { Project } from '@/data/projects';
 import RollingText from './RollingText';
-import { ArrowUpRight, Briefcase, ShieldCheck, Wrench, Cpu, Maximize2, X, Sparkles, Github, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, Briefcase, ShieldCheck, Wrench, Cpu, Maximize2, X, Sparkles, Code2, ExternalLink } from 'lucide-react';
 
 interface ProjectCardProps {
   project: Project;
@@ -244,7 +244,7 @@ export default function ProjectCard({
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-white/85 font-mono text-[11px] uppercase tracking-wider hover:border-white/40 hover:text-white transition-colors"
                   >
-                    <Github className="w-3 h-3" />
+                    <Code2 className="w-3 h-3" />
                     GitHub
                   </a>
                 )}
