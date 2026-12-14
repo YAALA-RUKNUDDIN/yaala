@@ -4,11 +4,13 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeading from './SectionHeading';
 import ProjectCard from './ProjectCard';
+import RollingText from './RollingText';
 import { PROJECTS_DATA, Project } from '@/data/projects';
 import { Sparkles, Layers } from 'lucide-react';
 
 export default function FeaturedWork() {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'professional' | 'experiment' | 'concept'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'security' | 'utility' | 'ai' | 'professional'>('all');
+  const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
 
   const filteredProjects = PROJECTS_DATA.filter((project) => {
     if (activeFilter === 'all') return true;
@@ -20,59 +22,97 @@ export default function FeaturedWork() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12">
         <SectionHeading
           number="03"
-          category="FEATURED PORTFOLIO"
+          category="SHIPPED ON GITHUB & VERCEL"
           title="SELECTED WORK"
-          subtitle="A mix of real-world professional experience, AI-assisted workflows, and personal product experiments."
+          subtitle="Live full-stack web applications, cybersecurity tools, AI systems, and brand identity work — all shipped and open-source."
           theme="dark"
         />
 
-        {/* Filter Pills */}
+        {/* Filter Pills with Pacôme Pertant-Style Spring Indicator */}
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-12 sm:mb-16">
           {[
             { label: 'ALL WORK', value: 'all', count: PROJECTS_DATA.length },
             {
-              label: 'PROFESSIONAL EXPERIENCE',
+              label: 'SECURITY & DEVTOOLS',
+              value: 'security',
+              count: PROJECTS_DATA.filter((p) => p.type === 'security').length,
+            },
+            {
+              label: 'DAILY UTILITIES',
+              value: 'utility',
+              count: PROJECTS_DATA.filter((p) => p.type === 'utility').length,
+            },
+            {
+              label: 'AI & SYSTEMS',
+              value: 'ai',
+              count: PROJECTS_DATA.filter((p) => p.type === 'ai').length,
+            },
+            {
+              label: 'BRAND & EXPERIENCE',
               value: 'professional',
               count: PROJECTS_DATA.filter((p) => p.type === 'professional').length,
             },
-            {
-              label: 'PERSONAL EXPERIMENTS',
-              value: 'experiment',
-              count: PROJECTS_DATA.filter((p) => p.type === 'experiment').length,
-            },
-            {
-              label: 'INDEPENDENT CONCEPTS',
-              value: 'concept',
-              count: PROJECTS_DATA.filter((p) => p.type === 'concept').length,
-            },
-          ].map((tab) => (
-            <button
-              key={tab.value}
-              type="button"
-              onClick={() => setActiveFilter(tab.value as any)}
-              className={`px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-300 flex items-center gap-2 border ${
-                activeFilter === tab.value
-                  ? 'bg-[#F8F5EE] text-[#121110] border-[#F8F5EE] font-semibold shadow-md'
-                  : 'bg-white/[0.03] text-[#A8A29E] border-white/10 hover:border-white/30 hover:text-[#F8F5EE]'
-              }`}
-            >
-              <span>{tab.label}</span>
-              <span
-                className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                  activeFilter === tab.value ? 'bg-black/10 text-black' : 'bg-white/10 text-white/70'
+          ].map((tab) => {
+            const isActive = activeFilter === tab.value;
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => setActiveFilter(tab.value as any)}
+                className={`group relative px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider transition-colors duration-300 flex items-center gap-2 border ${
+                  isActive
+                    ? 'text-[#121110] border-[#F8F5EE] font-semibold'
+                    : 'bg-white/[0.03] text-[#A8A29E] border-white/10 hover:border-white/30 hover:text-[#F8F5EE]'
                 }`}
               >
-                {tab.count}
-              </span>
-            </button>
-          ))}
+                {/* Fluid Spring Pill Slider */}
+                {isActive && (
+                  <motion.div
+                    layoutId="activeWorkFilterPill"
+                    transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#F8F5EE] shadow-md -z-0"
+                  />
+                )}
+
+                <span className="relative z-10 flex items-center gap-1.5">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ease-[var(--ease-spring)] ${
+                      isActive
+                        ? 'bg-[#121110] scale-100'
+                        : 'bg-white/40 scale-0 group-hover:scale-100'
+                    }`}
+                  />
+                  <RollingText
+                    text={tab.label}
+                    triggerOnParentGroup={true}
+                    stagger={false}
+                  />
+                </span>
+
+                <span
+                  className={`relative z-10 text-[10px] px-1.5 py-0.2 rounded-full transition-colors ${
+                    isActive ? 'bg-black/10 text-black font-bold' : 'bg-white/10 text-white/70'
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Projects Grid */}
+        {/* Projects Grid with Pacôme Sibling Focus Dimmer */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, idx) => (
-              <ProjectCard key={project.id} project={project} index={idx} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={idx}
+                isDimmed={hoveredProjectId !== null && hoveredProjectId !== project.id}
+                onHoverStart={() => setHoveredProjectId(project.id)}
+                onHoverEnd={() => setHoveredProjectId(null)}
+              />
             ))}
           </AnimatePresence>
         </div>
